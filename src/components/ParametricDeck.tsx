@@ -1,13 +1,13 @@
 import { ChevronDown, Clock, Compass, MapPin } from 'lucide-react';
 import {
   AFFINITY_OPTIONS,
-  CURATED_TRAILS,
   DEPARTURE_OPTIONS,
   EMBARKATION_OPTIONS,
 } from '../data/kolkataData';
-import type { AffinityId, DepartureId, EmbarkationId } from '../types/gazette';
+import type { AffinityId, DepartureId, EmbarkationId, RouteTrail } from '../types/gazette';
 
 interface ParametricDeckProps {
+  trails: RouteTrail[];
   departureId: DepartureId;
   embarkationId: EmbarkationId;
   affinities: AffinityId[];
@@ -19,6 +19,7 @@ interface ParametricDeckProps {
 }
 
 export function ParametricDeck({
+  trails,
   departureId,
   embarkationId,
   affinities,
@@ -122,8 +123,16 @@ export function ParametricDeck({
             Curated Gazette Dossiers
           </span>
           <div className="flex flex-wrap items-center gap-2">
-            {CURATED_TRAILS.map((trail) => {
+            {trails.map((trail) => {
               const selected = trail.id === activeTrailId;
+              const shortLabel =
+                trail.id === 'boi-para-ghat'
+                  ? 'North Boi-Para'
+                  : trail.id === 'dawn-river-circuit'
+                    ? 'Hooghly Dawn'
+                    : trail.id === 'victorian-maidan'
+                      ? 'Victorian Maidan'
+                      : trail.title.slice(0, 20);
               return (
                 <button
                   key={trail.id}
@@ -135,12 +144,7 @@ export function ParametricDeck({
                       : 'bg-[#f7f3ef] text-[#514533] border-[#d5c4ac]/50 hover:bg-[#ece7e4]'
                   }`}
                 >
-                  {trail.dossierNumber.replace('Route ', '')} ·{' '}
-                  {trail.id === 'boi-para-ghat'
-                    ? 'North Boi-Para'
-                    : trail.id === 'dawn-river-circuit'
-                      ? 'Hooghly Dawn'
-                      : 'Victorian Maidan'}
+                  {trail.dossierNumber.replace('Route ', '')} · {shortLabel}
                 </button>
               );
             })}

@@ -6,7 +6,8 @@ export type NavSectionId =
   | 'itinerary-engine'
   | 'culinary-eateries'
   | 'heritage-map'
-  | 'field-journal';
+  | 'field-journal'
+  | 'backend-desk';
 
 interface HeaderProps {
   activeSection: NavSectionId;
@@ -20,6 +21,7 @@ const NAV_ITEMS: Array<{ id: NavSectionId; label: string }> = [
   { id: 'culinary-eateries', label: 'Eateries' },
   { id: 'heritage-map', label: 'Heritage Map' },
   { id: 'field-journal', label: 'Field Journal' },
+  { id: 'backend-desk', label: 'Backend Desk' },
 ];
 
 export function Header({ activeSection, onNavigate, onPlanJourney }: HeaderProps) {

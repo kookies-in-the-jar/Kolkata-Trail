@@ -1,10 +1,10 @@
 import { Check, Clock, GlassWater, Landmark, Utensils } from 'lucide-react';
 import { useState } from 'react';
-import { ALL_EATERIES } from '../data/kolkataData';
 import type { Eatery } from '../types/gazette';
 import { ResilientImage } from './ResilientImage';
 
 interface EpicureanStopsProps {
+  eateries: Eatery[];
   activeTrailId: string;
   activeTrailDossierNumber: string;
   savedDishIds: string[];
@@ -17,6 +17,7 @@ function EateryActionIcon({ theme }: { theme: Eatery['accentTheme'] }) {
 }
 
 export function EpicureanStops({
+  eateries,
   activeTrailId,
   activeTrailDossierNumber,
   savedDishIds,
@@ -24,13 +25,15 @@ export function EpicureanStops({
 }: EpicureanStopsProps) {
   const [filterMode, setFilterMode] = useState<'route' | 'all'>('route');
 
-  const routeMatches = ALL_EATERIES.filter((e) => e.trailIds.includes(activeTrailId));
+  const routeMatches = eateries.filter((e) => e.trailIds.includes(activeTrailId));
   const displayedEateries =
     filterMode === 'all'
-      ? ALL_EATERIES
+      ? eateries
       : routeMatches.length >= 3
         ? routeMatches.slice(0, 3)
-        : ALL_EATERIES.slice(0, 3);
+        : routeMatches.length > 0
+          ? [...routeMatches, ...eateries.filter((e) => !routeMatches.includes(e))].slice(0, 3)
+          : eateries.slice(0, 3);
 
   const shortDossier = activeTrailDossierNumber.replace('Route Dossier ', 'Route ');
 
@@ -77,7 +80,7 @@ export function EpicureanStops({
                   : 'text-[#514533] hover:text-[#1c1b1a]'
               }`}
             >
-              All 6 Guild Eateries
+              All {eateries.length} Guild Eateries
             </button>
           </div>
         </div>

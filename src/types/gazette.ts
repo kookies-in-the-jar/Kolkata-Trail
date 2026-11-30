@@ -111,3 +111,55 @@ export interface MapLandmark {
   y: number;
   category: 'monument' | 'bridge' | 'ghat' | 'library';
 }
+
+export interface ConciergeRequest {
+  id: string;
+  dossierRef: string;
+  travelerName: string;
+  email: string;
+  departureId: DepartureId;
+  embarkationId: EmbarkationId;
+  partySize: number;
+  budgetInr: number;
+  affinities: AffinityId[];
+  notes: string;
+  status: 'received' | 'queued-for-guild';
+  createdAt: string;
+}
+
+export interface BackendHealth {
+  ok: boolean;
+  service: string;
+  geminiEnabled: boolean;
+  counts: {
+    trails: number;
+    eateries: number;
+    memories: number;
+    savedTrails: number;
+    savedDishes: number;
+    conciergeRequests: number;
+  };
+}
+
+export interface GazetteBootstrapPayload {
+  trails: RouteTrail[];
+  eateries: Eatery[];
+  memories: FieldMemory[];
+  savedTrails: RouteTrail[];
+  savedDishIds: string[];
+  conciergeRequests: ConciergeRequest[];
+}
+
+export interface OrchestrateResult {
+  trail: RouteTrail;
+  source: 'gemini' | 'gazette-engine';
+  note?: string;
+}
+
+export interface VisionMatchResult {
+  matchedTone: string;
+  summary: string;
+  recommendedPrompt: string;
+  recommendedTrailId: string;
+  source: 'gemini' | 'archival-matcher';
+}

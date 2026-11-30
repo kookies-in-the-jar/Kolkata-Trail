@@ -1,18 +1,22 @@
 import {
+  AlertCircle,
   Bookmark,
   Camera,
   Check,
   Copy,
   Feather,
   FileText,
+  Loader2,
   Printer,
   Trash2,
   Upload,
   X,
 } from 'lucide-react';
 import { type ChangeEvent, type FormEvent, useState } from 'react';
-import { ALL_EATERIES, ASSETS, EMBARKATION_OPTIONS, formatMinutesAsClock } from '../data/kolkataData';
-import type { FieldMemory, RouteTrail } from '../types/gazette';
+import { ASSETS, EMBARKATION_OPTIONS, formatMinutesAsClock } from '../data/kolkataData';
+import { matchVisionPlateApi } from '../services/gazetteApi';
+import type { Eatery, FieldMemory, RouteTrail, VisionMatchResult } from '../types/gazette';
+import { useGazetteFormValidation } from '../utils/formValidation';
 import { ResilientImage } from './ResilientImage';
 
 interface ModalShellProps {
@@ -109,15 +113,38 @@ const VISION_PLATES = [
 export function VisionDiscoveryModal({ onClose, onSelectLandmarkPrompt }: VisionModalProps) {
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [visionMatch, setVisionMatch] = useState<VisionMatchResult | null>(null);
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadedFileName(file.name);
+    setVisionMatch(null);
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       if (typeof reader.result === 'string') {
-        setPreviewUrl(reader.result);
+        const dataUrl = reader.result;
+        setPreviewUrl(dataUrl);
+        setAnalyzing(true);
+        try {
+          const result = await matchVisionPlateApi({
+            fileName: file.name,
+            imageDataUrl: dataUrl,
+          });
+          setVisionMatch(result);
+        } catch {
+          setVisionMatch({
+            matchedTone: 'Central Calcutta Heritage',
+            summary: 'Pairs with College Street Boi-Para, Marble Palace & Strand Road.',
+            recommendedPrompt:
+              'Heritage facades matched from uploaded landmark photograph via Park Street and College Street',
+            recommendedTrailId: 'boi-para-ghat',
+            source: 'archival-matcher',
+          });
+        } finally {
+          setAnalyzing(false);
+        }
       }
     };
     reader.readAsDataURL(file);
@@ -154,23 +181,34 @@ export function VisionDiscoveryModal({ onClose, onSelectLandmarkPrompt }: Vision
             className="w-28 h-20 object-cover rounded-xl border border-[#d5c4ac]/50 shrink-0"
           />
           <div className="flex-1 text-center sm:text-left">
-            <p className="font-[family-name:var(--font-sans)] text-sm font-semibold text-[#1c1b1a]">
-              Architectural tone matched: Central Calcutta Heritage
-            </p>
-            <p className="font-[family-name:var(--font-serif)] text-xs text-[#514533] mt-0.5">
-              Pairs with College Street Boi-Para, Marble Palace &amp; Strand Road.
-            </p>
+            {analyzing ? (
+              <p className="font-[family-name:var(--font-sans)] text-sm font-semibold text-[#7d5700] flex items-center justify-center sm:justify-start gap-2">
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Analyzing architectural plate via backend…</span>
+              </p>
+            ) : (
+              <>
+                <p className="font-[family-name:var(--font-sans)] text-sm font-semibold text-[#1c1b1a]">
+                  Architectural tone matched: {visionMatch?.matchedTone ?? 'Central Calcutta Heritage'}
+                </p>
+                <p className="font-[family-name:var(--font-serif)] text-xs text-[#514533] mt-0.5">
+                  {visionMatch?.summary ?? 'Pairs with College Street Boi-Para, Marble Palace & Strand Road.'}
+                </p>
+              </>
+            )}
           </div>
           <button
             type="button"
+            disabled={analyzing}
             onClick={() => {
               onSelectLandmarkPrompt(
-                'Heritage facades matched from uploaded landmark photograph via Park Street and College Street',
-                'boi-para-ghat'
+                visionMatch?.recommendedPrompt ??
+                  'Heritage facades matched from uploaded landmark photograph via Park Street and College Street',
+                visionMatch?.recommendedTrailId ?? 'boi-para-ghat'
               );
               onClose();
             }}
-            className="px-4 py-2 rounded-full bg-[#ac3320] text-white font-[family-name:var(--font-sans)] text-xs font-bold whitespace-nowrap cursor-pointer"
+            className="px-4 py-2 rounded-full bg-[#ac3320] disabled:opacity-60 text-white font-[family-name:var(--font-sans)] text-xs font-bold whitespace-nowrap cursor-pointer"
           >
             Build Route
           </button>
@@ -221,15 +259,21 @@ export function VisionDiscoveryModal({ onClose, onSelectLandmarkPrompt }: Vision
 /* 2. Export Folio Modal */
 interface ExportFolioModalProps {
   trail: RouteTrail;
+  eateries: Eatery[];
   savedDishIds: string[];
   onClose: () => void;
 }
 
-export function ExportFolioModal({ trail, savedDishIds, onClose }: ExportFolioModalProps) {
+export function ExportFolioModal({
+  trail,
+  eateries,
+  savedDishIds,
+  onClose,
+}: ExportFolioModalProps) {
   const [copied, setCopied] = useState(false);
   const embarkOption =
     EMBARKATION_OPTIONS.find((e) => e.id === trail.embarkationId) ?? EMBARKATION_OPTIONS[0];
-  const savedEateries = ALL_EATERIES.filter((e) => savedDishIds.includes(e.id));
+  const savedEateries = eateries.filter((e) => savedDishIds.includes(e.id));
 
   const buildPlainText = () => {
     const lines = [
@@ -414,7 +458,7 @@ export function SavedTrailsModal({
 /* 4. Submit Field Memory Modal */
 interface SubmitMemoryModalProps {
   onClose: () => void;
-  onSubmitMemory: (memory: Omit<FieldMemory, 'id'>) => void;
+  onSubmitMemory: (memory: Omit<FieldMemory, 'id'>) => Promise<void> | void;
 }
 
 export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModalProps) {
@@ -423,20 +467,35 @@ export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModal
   const [author, setAuthor] = useState('');
   const [landmarkTag, setLandmarkTag] = useState('Tram Route 24');
   const [excerpt, setExcerpt] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const { errors, handleFieldBlur, handleFieldChange, validateOnSubmit, getAriaProps } =
+    useGazetteFormValidation();
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!title.trim() || !excerpt.trim()) return;
-    onSubmitMemory({
-      year: '2026',
-      neighborhood: neighborhood.trim() || 'Calcutta',
-      author: author.trim() || 'Visiting Chronicler',
-      title: title.trim(),
-      excerpt: excerpt.trim(),
-      landmarkTag: landmarkTag.trim() || 'Heritage Walk',
-      isUserSubmitted: true,
-    });
-    onClose();
+    setSubmitError(null);
+    if (!validateOnSubmit(e)) return;
+
+    setSubmitting(true);
+    try {
+      await onSubmitMemory({
+        year: String(new Date().getFullYear()),
+        neighborhood: neighborhood.trim() || 'Calcutta',
+        author: author.trim() || 'Visiting Chronicler',
+        title: title.trim(),
+        excerpt: excerpt.trim(),
+        landmarkTag: landmarkTag.trim() || 'Heritage Walk',
+        isUserSubmitted: true,
+      });
+      onClose();
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : 'Unable to archive dispatch at this moment.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -445,23 +504,56 @@ export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModal
       subtitle="Kolkata Heritage Guild Dispatch"
       onClose={onClose}
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form
+        method="POST"
+        action="/api/memories"
+        aria-label="Submit a Field Memory"
+        noValidate
+        onSubmit={handleSubmit}
+        className="space-y-4"
+      >
+        {submitError && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-xl bg-[#ffdad4]/70 border border-[#ac3320]/40 px-4 py-2.5 text-xs text-[#8b1a0b] font-[family-name:var(--font-sans)] flex items-center gap-2"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{submitError}</span>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="mem-neighborhood"
               className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#514533]"
             >
-              Quarter / Neighborhood
+              Quarter / Neighborhood <span aria-hidden="true" className="text-[#ac3320]">*</span>
             </label>
             <input
               id="mem-neighborhood"
+              name="neighborhood"
               type="text"
               required
+              minLength={2}
               value={neighborhood}
-              onChange={(e) => setNeighborhood(e.target.value)}
-              className="bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2 font-[family-name:var(--font-sans)] text-sm text-[#1c1b1a] focus:outline-none focus:border-[#7d5700]"
+              onChange={(e) => {
+                setNeighborhood(e.target.value);
+                handleFieldChange('neighborhood', e.currentTarget);
+              }}
+              onBlur={handleFieldBlur}
+              className={`bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2.5 min-h-[46px] font-[family-name:var(--font-sans)] text-base text-[#1c1b1a] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7d5700] ${
+                getAriaProps('neighborhood', 'mem-neighborhood-err').classNameMarker
+              }`}
+              aria-invalid={getAriaProps('neighborhood', 'mem-neighborhood-err')['aria-invalid']}
+              aria-describedby={getAriaProps('neighborhood', 'mem-neighborhood-err')['aria-describedby']}
             />
+            {errors.neighborhood && (
+              <p id="mem-neighborhood-err" className="text-xs text-[#ac3320] font-[family-name:var(--font-sans)]">
+                {errors.neighborhood}
+              </p>
+            )}
           </div>
           <div className="flex flex-col gap-1.5">
             <label
@@ -472,10 +564,11 @@ export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModal
             </label>
             <input
               id="mem-landmark"
+              name="landmarkTag"
               type="text"
               value={landmarkTag}
               onChange={(e) => setLandmarkTag(e.target.value)}
-              className="bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2 font-[family-name:var(--font-sans)] text-sm text-[#1c1b1a] focus:outline-none focus:border-[#7d5700]"
+              className="bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2.5 min-h-[46px] font-[family-name:var(--font-sans)] text-base text-[#1c1b1a] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7d5700]"
             />
           </div>
         </div>
@@ -486,17 +579,32 @@ export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModal
               htmlFor="mem-title"
               className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#514533]"
             >
-              Dispatch Headline
+              Dispatch Headline <span aria-hidden="true" className="text-[#ac3320]">*</span>
             </label>
             <input
               id="mem-title"
+              name="title"
               type="text"
               required
+              minLength={3}
               placeholder="e.g., Rain Shelter Beneath Esplanade Arcade"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2 font-[family-name:var(--font-sans)] text-sm text-[#1c1b1a] focus:outline-none focus:border-[#7d5700]"
+              onChange={(e) => {
+                setTitle(e.target.value);
+                handleFieldChange('title', e.currentTarget);
+              }}
+              onBlur={handleFieldBlur}
+              className={`bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2.5 min-h-[46px] font-[family-name:var(--font-sans)] text-base text-[#1c1b1a] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7d5700] ${
+                getAriaProps('title', 'mem-title-err').classNameMarker
+              }`}
+              aria-invalid={getAriaProps('title', 'mem-title-err')['aria-invalid']}
+              aria-describedby={getAriaProps('title', 'mem-title-err')['aria-describedby']}
             />
+            {errors.title && (
+              <p id="mem-title-err" className="text-xs text-[#ac3320] font-[family-name:var(--font-sans)]">
+                {errors.title}
+              </p>
+            )}
           </div>
           <div className="flex flex-col gap-1.5">
             <label
@@ -507,11 +615,13 @@ export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModal
             </label>
             <input
               id="mem-author"
+              name="author"
               type="text"
+              autoComplete="name"
               placeholder="Your name or initials"
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
-              className="bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2 font-[family-name:var(--font-sans)] text-sm text-[#1c1b1a] focus:outline-none focus:border-[#7d5700]"
+              className="bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2.5 min-h-[46px] font-[family-name:var(--font-sans)] text-base text-[#1c1b1a] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7d5700]"
             />
           </div>
         </div>
@@ -521,17 +631,32 @@ export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModal
             htmlFor="mem-excerpt"
             className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#514533]"
           >
-            Field Note
+            Field Note <span aria-hidden="true" className="text-[#ac3320]">*</span>
           </label>
           <textarea
             id="mem-excerpt"
+            name="excerpt"
             rows={4}
             required
+            minLength={10}
             placeholder="Describe a quiet bookstall, river ferry crossing, or architectural detail you encountered..."
             value={excerpt}
-            onChange={(e) => setExcerpt(e.target.value)}
-            className="bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2.5 font-[family-name:var(--font-serif)] text-sm text-[#1c1b1a] focus:outline-none focus:border-[#7d5700]"
+            onChange={(e) => {
+              setExcerpt(e.target.value);
+              handleFieldChange('excerpt', e.currentTarget);
+            }}
+            onBlur={handleFieldBlur}
+            className={`bg-white border border-[#d5c4ac] rounded-xl px-3.5 py-2.5 font-[family-name:var(--font-serif)] text-base text-[#1c1b1a] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7d5700] ${
+              getAriaProps('excerpt', 'mem-excerpt-err').classNameMarker
+            }`}
+            aria-invalid={getAriaProps('excerpt', 'mem-excerpt-err')['aria-invalid']}
+            aria-describedby={getAriaProps('excerpt', 'mem-excerpt-err')['aria-describedby']}
           />
+          {errors.excerpt && (
+            <p id="mem-excerpt-err" className="text-xs text-[#ac3320] font-[family-name:var(--font-sans)]">
+              {errors.excerpt}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center justify-end gap-3 pt-2">
@@ -544,10 +669,15 @@ export function SubmitMemoryModal({ onClose, onSubmitMemory }: SubmitMemoryModal
           </button>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-full bg-[#ac3320] hover:bg-[#8b1a0b] text-white font-[family-name:var(--font-sans)] text-sm font-bold flex items-center gap-2 cursor-pointer"
+            disabled={submitting}
+            className="px-5 py-2.5 rounded-full bg-[#ac3320] hover:bg-[#8b1a0b] disabled:opacity-70 text-white font-[family-name:var(--font-sans)] text-sm font-bold flex items-center gap-2 cursor-pointer"
           >
-            <Feather className="w-4 h-4" />
-            <span>Archive Dispatch</span>
+            {submitting ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Feather className="w-4 h-4" />
+            )}
+            <span>{submitting ? 'Archiving…' : 'Archive Dispatch'}</span>
           </button>
         </div>
       </form>

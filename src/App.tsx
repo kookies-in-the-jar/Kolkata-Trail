@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { BackendDeskSection } from './components/BackendDeskSection';
 import { EpicureanStops } from './components/EpicureanStops';
 import { FieldDispatchSection } from './components/FieldDispatchSection';
 import { Header, type NavSectionId } from './components/Header';
@@ -13,13 +14,26 @@ import {
 } from './components/Modals';
 import { ParametricDeck } from './components/ParametricDeck';
 import {
+  ALL_EATERIES,
   CURATED_TRAILS,
   INITIAL_FIELD_MEMORIES,
   synthesizeRouteFromInputs,
 } from './data/kolkataData';
+import {
+  createMemoryApi,
+  fetchBackendHealth,
+  fetchGazetteBootstrap,
+  orchestrateRouteApi,
+  removeSavedTrailApi,
+  saveTrailApi,
+  toggleSavedDishApi,
+} from './services/gazetteApi';
 import type {
   AffinityId,
+  BackendHealth,
+  ConciergeRequest,
   DepartureId,
+  Eatery,
   EmbarkationId,
   FieldMemory,
   RouteTrail,
@@ -44,6 +58,13 @@ export default function App() {
     'river-sunrise',
   ]);
 
+  // Backend-hydrated Gazette Catalog & Telemetry
+  const [trails, setTrails] = useState<RouteTrail[]>(() => CURATED_TRAILS);
+  const [eateries, setEateries] = useState<Eatery[]>(() => ALL_EATERIES);
+  const [conciergeRequests, setConciergeRequests] = useState<ConciergeRequest[]>([]);
+  const [backendHealth, setBackendHealth] = useState<BackendHealth | null>(null);
+  const [backendOnline, setBackendOnline] = useState(false);
+
   // Active Synthesized Route & Selected Stop Sync
   const [activeTrail, setActiveTrail] = useState<RouteTrail>(() => CURATED_TRAILS[0]);
   const [selectedStopId, setSelectedStopId] = useState<string | null>(
@@ -51,6 +72,9 @@ export default function App() {
   );
   const [isOrchestrating, setIsOrchestrating] = useState(false);
   const [justUpdated, setJustUpdated] = useState(false);
+  const [orchestrationSource, setOrchestrationSource] = useState<
+    'gemini' | 'gazette-engine' | null
+  >(null);
 
   // Persisted Collections
   const [savedTrails, setSavedTrails] = useState<RouteTrail[]>(() => {
@@ -92,6 +116,45 @@ export default function App() {
   const [archiveModalOpen, setArchiveModalOpen] = useState(false);
 
   const promptInputRef = useRef<HTMLInputElement | null>(null);
+
+  const refreshHealth = async () => {
+    try {
+      const health = await fetchBackendHealth();
+      setBackendHealth(health);
+      setBackendOnline(true);
+    } catch {
+      setBackendOnline(false);
+    }
+  };
+
+  // Hydrate full Gazette store from Backend on mount
+  useEffect(() => {
+    let active = true;
+    const hydrate = async () => {
+      try {
+        const [bootstrap, health] = await Promise.all([
+          fetchGazetteBootstrap(),
+          fetchBackendHealth(),
+        ]);
+        if (!active) return;
+        if (bootstrap.trails.length > 0) setTrails(bootstrap.trails);
+        if (bootstrap.eateries.length > 0) setEateries(bootstrap.eateries);
+        if (bootstrap.memories.length > 0) setMemories(bootstrap.memories);
+        setSavedTrails(bootstrap.savedTrails);
+        setSavedDishIds(bootstrap.savedDishIds);
+        setConciergeRequests(bootstrap.conciergeRequests);
+        setBackendHealth(health);
+        setBackendOnline(true);
+      } catch {
+        if (!active) return;
+        setBackendOnline(false);
+      }
+    };
+    void hydrate();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -139,25 +202,50 @@ export default function App() {
     affinities?: AffinityId[];
     preferredTrailId?: string;
   }) => {
-    const nextTrail = synthesizeRouteFromInputs({
-      prompt: overrides?.prompt ?? prompt,
-      departureId: overrides?.departureId ?? departureId,
-      embarkationId: overrides?.embarkationId ?? embarkationId,
-      affinities: overrides?.affinities ?? affinities,
-      preferredTrailId: overrides?.preferredTrailId,
-    });
+    const customPreset = overrides?.preferredTrailId
+      ? trails.find((t) => t.id === overrides.preferredTrailId)
+      : undefined;
+
+    const nextTrail =
+      customPreset && !CURATED_TRAILS.some((c) => c.id === customPreset.id)
+        ? {
+            ...customPreset,
+            departureId: overrides?.departureId ?? departureId,
+            embarkationId: overrides?.embarkationId ?? embarkationId,
+            affinities: overrides?.affinities ?? affinities,
+          }
+        : synthesizeRouteFromInputs({
+            prompt: overrides?.prompt ?? prompt,
+            departureId: overrides?.departureId ?? departureId,
+            embarkationId: overrides?.embarkationId ?? embarkationId,
+            affinities: overrides?.affinities ?? affinities,
+            preferredTrailId: overrides?.preferredTrailId,
+          });
     setActiveTrail(nextTrail);
     setSelectedStopId(nextTrail.stops[0]?.id ?? null);
   };
 
-  const handleOrchestrate = () => {
+  const handleOrchestrate = async () => {
     setIsOrchestrating(true);
-    window.setTimeout(() => {
+    try {
+      const result = await orchestrateRouteApi({
+        prompt,
+        departureId,
+        embarkationId,
+        affinities,
+      });
+      setActiveTrail(result.trail);
+      setSelectedStopId(result.trail.stops[0]?.id ?? null);
+      setOrchestrationSource(result.source);
+      setBackendOnline(true);
+    } catch {
       applyRouteSynthesis();
+      setOrchestrationSource('gazette-engine');
+    } finally {
       setIsOrchestrating(false);
       setJustUpdated(true);
       window.setTimeout(() => setJustUpdated(false), 1800);
-    }, 320);
+    }
   };
 
   const handleDepartureChange = (nextDeparture: DepartureId) => {
@@ -179,7 +267,7 @@ export default function App() {
   };
 
   const handleSelectPresetTrail = (trailId: string) => {
-    const preset = CURATED_TRAILS.find((t) => t.id === trailId);
+    const preset = trails.find((t) => t.id === trailId);
     if (!preset) return;
     setDepartureId(preset.departureId);
     setEmbarkationId(preset.embarkationId);
@@ -211,26 +299,59 @@ export default function App() {
 
   const isTrailSaved = savedTrails.some((t) => t.id === activeTrail.id);
 
-  const handleToggleSaveRoute = () => {
-    if (isTrailSaved) {
-      setSavedTrails((prev) => prev.filter((t) => t.id !== activeTrail.id));
-    } else {
-      setSavedTrails((prev) => [activeTrail, ...prev.filter((t) => t.id !== activeTrail.id)]);
+  const handleToggleSaveRoute = async () => {
+    const optimisticNext = isTrailSaved
+      ? savedTrails.filter((t) => t.id !== activeTrail.id)
+      : [activeTrail, ...savedTrails.filter((t) => t.id !== activeTrail.id)];
+    setSavedTrails(optimisticNext);
+
+    try {
+      const synced = isTrailSaved
+        ? await removeSavedTrailApi(activeTrail.id)
+        : await saveTrailApi(activeTrail);
+      setSavedTrails(synced);
+      void refreshHealth();
+    } catch {
+      // keep optimistic local state
     }
   };
 
-  const handleToggleSaveDish = (eateryId: string) => {
+  const handleRemoveSavedTrail = async (id: string) => {
+    setSavedTrails((prev) => prev.filter((item) => item.id !== id));
+    try {
+      const synced = await removeSavedTrailApi(id);
+      setSavedTrails(synced);
+      void refreshHealth();
+    } catch {
+      // keep optimistic local state
+    }
+  };
+
+  const handleToggleSaveDish = async (eateryId: string) => {
     setSavedDishIds((prev) =>
       prev.includes(eateryId) ? prev.filter((id) => id !== eateryId) : [...prev, eateryId]
     );
+    try {
+      const synced = await toggleSavedDishApi(eateryId);
+      setSavedDishIds(synced);
+      void refreshHealth();
+    } catch {
+      // keep optimistic local state
+    }
   };
 
-  const handleAddMemory = (newMem: Omit<FieldMemory, 'id'>) => {
-    const created: FieldMemory = {
-      ...newMem,
-      id: `mem-${Date.now()}`,
-    };
-    setMemories((prev) => [created, ...prev]);
+  const handleAddMemory = async (newMem: Omit<FieldMemory, 'id'>) => {
+    try {
+      const created = await createMemoryApi(newMem);
+      setMemories((prev) => [created, ...prev]);
+      void refreshHealth();
+    } catch {
+      const created: FieldMemory = {
+        ...newMem,
+        id: `mem-${Date.now()}`,
+      };
+      setMemories((prev) => [created, ...prev]);
+    }
     setArchiveModalOpen(true);
   };
 
@@ -251,10 +372,12 @@ export default function App() {
           onOpenVisionModal={() => setVisionModalOpen(true)}
           isOrchestrating={isOrchestrating}
           justUpdated={justUpdated}
+          orchestrationSource={orchestrationSource}
           promptInputRef={promptInputRef}
         />
 
         <ParametricDeck
+          trails={trails}
           departureId={departureId}
           embarkationId={embarkationId}
           affinities={affinities}
@@ -277,6 +400,7 @@ export default function App() {
         />
 
         <EpicureanStops
+          eateries={eateries}
           activeTrailId={activeTrail.id}
           activeTrailDossierNumber={activeTrail.dossierNumber}
           savedDishIds={savedDishIds}
@@ -287,6 +411,32 @@ export default function App() {
           memoriesCount={memories.length}
           onOpenSubmitMemory={() => setSubmitMemoryOpen(true)}
           onOpenArchiveDrawer={() => setArchiveModalOpen(true)}
+        />
+
+        <BackendDeskSection
+          trails={trails}
+          conciergeRequests={conciergeRequests}
+          backendHealth={backendHealth}
+          backendOnline={backendOnline}
+          onConciergeCreated={(created) => {
+            setConciergeRequests((prev) => [created, ...prev]);
+            void refreshHealth();
+          }}
+          onTrailCreated={(created) => {
+            setTrails((prev) => [...prev, created]);
+            setActiveTrail(created);
+            setSelectedStopId(created.stops[0]?.id ?? null);
+            void refreshHealth();
+          }}
+          onEateryCreated={(created) => {
+            setEateries((prev) => [...prev, created]);
+            void refreshHealth();
+          }}
+          onSelectTrail={(trailId) => {
+            handleSelectPresetTrail(trailId);
+            document.getElementById('itinerary-engine')?.scrollIntoView({ behavior: 'smooth' });
+            setActiveNav('itinerary-engine');
+          }}
         />
       </main>
 
@@ -303,6 +453,13 @@ export default function App() {
               className="hover:text-[#7d5700] transition-colors cursor-pointer"
             >
               Heritage Archives
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('backend-desk')}
+              className="hover:text-[#7d5700] transition-colors cursor-pointer"
+            >
+              Concierge Desk
             </button>
             <span>Bengal Gazette Press</span>
           </div>
@@ -327,6 +484,7 @@ export default function App() {
       {exportModalOpen && (
         <ExportFolioModal
           trail={activeTrail}
+          eateries={eateries}
           savedDishIds={savedDishIds}
           onClose={() => setExportModalOpen(false)}
         />
@@ -342,9 +500,7 @@ export default function App() {
             setAffinities(loaded.affinities);
             setSelectedStopId(loaded.stops[0]?.id ?? null);
           }}
-          onRemoveTrail={(id) =>
-            setSavedTrails((prev) => prev.filter((item) => item.id !== id))
-          }
+          onRemoveTrail={handleRemoveSavedTrail}
           onClose={() => setSavedModalOpen(false)}
         />
       )}
