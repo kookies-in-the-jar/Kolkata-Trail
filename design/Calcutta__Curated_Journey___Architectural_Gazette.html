@@ -1,0 +1,907 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300..800;1,300..800&amp;family=Literata:ital,opsz,wght@0,7..72,300..800;1,7..72,300..800&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary": "#ac3320",
+          "on-secondary-fixed-variant": "#8b1a0b",
+          "outline-variant": "#d5c4ac",
+          "surface-container-low": "#f7f3ef",
+          "surface-container-lowest": "#ffffff",
+          "primary-container": "#f5b014",
+          "inverse-on-surface": "#f4f0ec",
+          "surface-tint": "#7d5700",
+          "surface-container-highest": "#e6e2de",
+          "secondary-container": "#fe6e55",
+          "primary": "#7d5700",
+          "calcutta-yellow": "#F5B014",
+          "calcutta-blue": "#2b6cb0",
+          "river-dawn": "#3B82F6",
+          "surface-dim": "#ddd9d6",
+          "background": "#fdf8f5",
+          "on-tertiary-fixed": "#002115",
+          "tertiary-fixed": "#acf1d1",
+          "on-surface-variant": "#514533",
+          "surface-variant": "#e6e2de",
+          "secondary-fixed-dim": "#ffb4a6",
+          "on-primary-fixed": "#271900",
+          "tertiary-fixed-dim": "#90d4b6",
+          "tertiary-container": "#86caac",
+          "on-error-container": "#93000a",
+          "inverse-primary": "#ffba2c",
+          "on-secondary-container": "#6b0700",
+          "on-primary-container": "#654600",
+          "primary-fixed-dim": "#ffba2c",
+          "surface-container": "#f1ede9",
+          "on-tertiary-fixed-variant": "#00513a",
+          "on-tertiary": "#ffffff",
+          "surface-container-high": "#ece7e4",
+          "primary-fixed": "#ffdeaa",
+          "error-container": "#ffdad6",
+          "inverse-surface": "#31302e",
+          "on-primary-fixed-variant": "#5f4100",
+          "on-background": "#1c1b1a",
+          "on-secondary-fixed": "#400200",
+          "outline": "#837561",
+          "on-tertiary-container": "#09563f",
+          "on-surface": "#1c1b1a",
+          "on-secondary": "#ffffff",
+          "on-error": "#ffffff",
+          "secondary-fixed": "#ffdad4",
+          "tertiary": "#256a51",
+          "surface": "#fdf8f5",
+          "surface-bright": "#fdf8f5",
+          "error": "#ba1a1a",
+          "on-primary": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin-mobile": "1.25rem",
+          "space-md": "1rem",
+          "margin": "3rem",
+          "gutter": "1.5rem",
+          "space-xl": "3rem",
+          "space-lg": "1.75rem",
+          "space-xs": "0.25rem",
+          "gutter-mobile": "1rem"
+        },
+        "fontFamily": {
+          "label-lg": ["DM Sans"],
+          "label-sm": ["DM Sans"],
+          "headline-md": ["Playfair Display"],
+          "headline-lg-mobile": ["Playfair Display"],
+          "headline-lg": ["Playfair Display"],
+          "display-hero-mobile": ["Playfair Display"],
+          "label-md": ["DM Sans"],
+          "display-hero": ["Playfair Display"],
+          "headline-sm": ["Playfair Display"],
+          "body-sm": ["Literata"],
+          "body-md": ["Literata"],
+          "body-lg": ["Literata"],
+          "mono": ["Space Mono"]
+        },
+        "fontSize": {
+          "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+          "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+          "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+          "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "display-hero-mobile": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+          "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+          "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "headline-sm": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+          "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+          "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+          "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script><style></style><style></style><style></style><style></style><style></style></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed" data-new-gr-c-s-check-loaded="14.1351.0" data-gr-ext-installed="" data-new-gr-c-s-loaded="14.1351.0" data-mode="connect"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(125,87,0,0.06)] border-b border-outline-variant/30"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container via-calcutta-yellow to-secondary flex items-center justify-center text-on-primary-container shadow-md shadow-primary-container/30 ring-2 ring-white"><span class="material-symbols-outlined text-[22px]">architecture</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-primary leading-none">Kolkata Trail</span><span class="font-label-sm text-label-sm tracking-widest text-on-surface-variant uppercase mt-0.5">A Curated Journey</span></div></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="text-primary font-semibold bg-surface-container-high/80 rounded-full px-space-md py-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"><a class="px-space-md py-1.5 text-on-surface-variant hover:text-primary transition-all font-label-lg rounded-full hover:bg-surface-container-low" data-path="curated-trails" href="#">Curated Trails</a><a aria-current="page" class="transition-all text-on-primary-container font-semibold bg-primary-container/20 border border-primary-container/40 rounded-full px-space-md py-1.5 shadow-[0_2px_10px_rgba(245,176,20,0.2)]" data-path="itinerary-engine" href="#">Itinerary Engine</a><a class="px-space-md py-1.5 text-on-surface-variant hover:text-primary transition-all font-label-lg rounded-full hover:bg-surface-container-low" data-path="culinary-and-eateries" href="#">Culinary &amp; Eateries</a><a class="px-space-md py-1.5 text-on-surface-variant hover:text-primary transition-all font-label-lg rounded-full hover:bg-surface-container-low" data-path="heritage-map" href="#">Heritage Map</a><a class="px-space-md py-1.5 text-on-surface-variant hover:text-primary transition-all font-label-lg rounded-full hover:bg-surface-container-low" data-path="field-journal" href="#">Field Journal</a></nav><div class="flex items-center gap-space-sm shrink-0"><a class="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-full bg-gradient-to-r from-primary-container to-amber-500 text-on-primary-container font-label-lg text-label-lg font-bold shadow-[0_6px_20px_rgba(245,176,20,0.35)] hover:shadow-lg hover:scale-105 active:scale-95 transition-all border border-amber-200" data-path="itinerary-engine" href="#">Plan Journey</a><div class="p-0.5 rounded-full ring-2 ring-primary-container/60 shadow-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI37ppqCPKtXf2tuM5upZgCoPLLK3wDAGHBpWZPN4KA9UXpDgmhhAbL6KPMaZ0uUtR-937A62-281ZUaIDV47WtPRAf6sXWiQCemUHISgN5z0lH7UKAHkZYwBZuqjhVkEbJQUlUaAItGtz8djGXqe0kjupIGqIQ2JODyOwByI6EGNhZf2eU2qllHp1zch0Cu19dNxGOulv_dMiPRxsa9cIaMAxQ2H5uvqN87D3BPUC"></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- Top Editorial Header & Heroic Gazette Masthead -->
+<section class="relative w-full overflow-hidden bg-gradient-to-b from-surface-container-lowest via-surface-container-low to-surface pb-space-lg">
+<!-- Subtle architectural atmospheric watermark gradient with amber sunrise & dawn blue hints -->
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-200/25 via-sky-100/20 to-transparent pointer-events-none"></div>
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin pt-space-lg relative z-10">
+<!-- Sub-masthead Metadata Stamp -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-outline-variant/30 text-on-surface-variant font-mono text-label-sm uppercase tracking-widest">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-calcutta-yellow animate-pulse shadow-sm shadow-amber-400"></span>
+<span>Your Hassle free guide to explore the city&nbsp;&nbsp;</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="text-calcutta-blue font-semibold">Lat 22.5726° N, Long 88.3639° E</span>
+<span class="hidden sm:inline bg-sky-50 text-sky-800 px-2.5 py-0.5 rounded-full border border-sky-200/60">Hooghly River Dawn · 24°C</span>
+<span class="text-primary font-bold">Est. 1690</span>
+</div>
+</div>
+<!-- Main Broadsheet Title Presentation -->
+<div class="pt-space-md pb-space-md grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
+<div class="lg:col-span-8 space-y-space-xs">
+<span class="inline-block font-mono text-[11px] text-primary-container bg-on-primary-container px-3.5 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">
+            Autonomous Cultural Concierge
+          </span>
+<h1 class="font-headline-lg text-[44px] md:text-display-hero leading-tight tracking-tight text-on-surface">
+            Calcutta: <span class="italic font-normal text-secondary">The Living Palimpsest</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl font-light">
+            Traverse Victorian marble domes, amber-lit morning river ghats, and iconic chrome-yellow Ambassador cab routes. Command multimodal intelligence to orchestrate bespoke expeditions through Bengal’s intellectual heartland.
+          </p>
+</div>
+<div class="lg:col-span-4 flex lg:justify-end pb-2">
+<div class="backdrop-blur-xl bg-white/70 border border-amber-200/80 shadow-[0_10px_30px_-5px_rgba(245,176,20,0.18)] rounded-3xl p-space-md flex items-center gap-space-md w-full sm:w-auto">
+<div class="w-12 h-12 rounded-full bg-calcutta-yellow/20 border border-calcutta-yellow/40 flex items-center justify-center text-primary shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[28px]">tram</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono text-label-sm uppercase tracking-wider text-outline">Network State</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Trams &amp; Yellow Taxis Active</span>
+<span class="font-label-md text-label-md text-secondary font-medium">Route 24 &amp; 36 Active · 6 min headways</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Photographic Triad Vignette (Extracted Visual Theme) -->
+<div class="pt-2 pb-space-md">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Card 1: Howrah Bridge Sunrise (Dawn Sky & Amber Light) -->
+<div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-sky-100 bg-white">
+<div class="relative h-44 w-full overflow-hidden">
+<img alt="Howrah Bridge sunrise over Hooghly River" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqiZ_RgUl4-G2O3FbWwk0u3jqWDhlYIvOJuAgHIAGfsMn-87YP-O7OmR4A2XNHE4MhxdwKdTJH9x4mRhxAastmrLYI19uxQfct7ASSLsSqsRNOCdQymil2BK5aiOYnkNAb87QySzajQKs82b74eqVvWtvkMInUngDh1Zh6T_QsO0ieEQNcEhvhQhLuNvt8YQz2Wn1IKtod0g-UmYYAFddPXzeI9-2BhoBoxadxYeMJqPBlvtCfnlJXMw">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute top-2.5 left-2.5 backdrop-blur-md bg-sky-900/60 text-white border border-sky-300/30 px-2.5 py-0.5 rounded-full font-mono text-[10px] tracking-wide uppercase">
+          Dawn Cerulean &amp; River Mist
+        </div>
+<div class="absolute bottom-2.5 left-3 right-3 text-white">
+<div class="font-headline-sm text-sm font-semibold leading-tight">Hooghly River at Sunrise</div>
+<div class="font-mono text-[10px] text-amber-200">Howrah Cantilever Span · Est. 1943</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Iconic Kolkata Yellow Ambassador Taxi -->
+<div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-amber-200/80 bg-white">
+<div class="relative h-44 w-full overflow-hidden">
+<img alt="Kolkata Yellow Ambassador Taxi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWyzAd1rdBsMMeVHk4afNuQwVygSZXNy7kF2If-B8g6l5mPzKYyo_I-yXxq8bqw85k2b_ZUnD0WC5R--0qZhnnpwcrWbDrvWImbinF_NVH75bTpfCoFa-uYKnbgH3OmiI0_R6enryXTAH7Bpj9QPbifhgTL1ONagKl6VEXk8vMETGopvhPZu1VcE-FJMkDmyR52KCij0T5ZkpWzdACNsPgsegyg1kh6NboAU-nQD2_8UywXu2HPPQDvA">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute top-2.5 left-2.5 backdrop-blur-md bg-amber-500/80 text-on-primary-fixed border border-amber-300/60 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold tracking-wide uppercase">
+          Chrome Taxi-Yellow
+        </div>
+<div class="absolute bottom-2.5 left-3 right-3 text-white">
+<div class="font-headline-sm text-sm font-semibold leading-tight">Classic Yellow Ambassador</div>
+<div class="font-mono text-[10px] text-amber-300">Reg. WB04E7567 · Red Rose Façade</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Victoria Memorial Makrana Marble & Maidan -->
+<div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-emerald-100 bg-white">
+<div class="relative h-44 w-full overflow-hidden">
+<img alt="Victoria Memorial under crisp blue sky and lush lawns" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGydEOqUkb0gksQ3jRc98lhgrBKQ0yvEJegeZWiMEf0X9Zx9Qro24dwx85YhLWkrLyOHLhmNWcukMv3v2msD_Smfv9j95JHnzZMGvvS4XueVNI2URMmQiJeGxb7I8rA6CXAVISnJrt0g-cxCpVEUw3UoJtFA2fc_wGjrVHNFWJSH_Aow3S_tT5bKwQq4Cl5GURRaMzloifv27zCw2VOAGhXz85OQeH1fl7Q36BVH6cjuB0dFrbV6Dmjw">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute top-2.5 left-2.5 backdrop-blur-md bg-emerald-900/60 text-white border border-emerald-300/30 px-2.5 py-0.5 rounded-full font-mono text-[10px] tracking-wide uppercase">
+          Makrana Marble &amp; Maidan
+        </div>
+<div class="absolute bottom-2.5 left-3 right-3 text-white">
+<div class="font-headline-sm text-sm font-semibold leading-tight">Victoria Memorial Dome</div>
+<div class="font-mono text-[10px] text-sky-200">Indo-Saracenic Revival · Queens Way</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Multimodal Voice & Visual Discovery Bar -->
+<div class="relative bg-surface-container-low/90 backdrop-blur-md border border-amber-200/50 rounded-3xl p-space-sm sm:p-space-md shadow-xl shadow-amber-900/5">
+<div class="flex flex-col md:flex-row items-center gap-space-sm">
+<!-- Multimodal Prompt Input Area -->
+<div class="relative flex-1 w-full flex items-center bg-white/90 backdrop-blur-xl rounded-full px-space-md py-space-xs shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] border border-outline-variant/40">
+<span class="material-symbols-outlined text-calcutta-yellow text-[26px] mr-space-sm">auto_awesome</span>
+<input class="w-full bg-transparent font-body-md text-on-surface placeholder:text-outline focus:outline-none py-2 text-sm sm:text-base" id="ai-prompt-input" placeholder="Tell us how you wish to experience the City of Joy today..." type="text" value="I want a misty morning around North Kolkata tramlines, old bookshops, and kathi rolls around noon with a ₹600 budget">
+<!-- Dual Multimodal Glass Anchors: Mic & Vision -->
+<div class="flex items-center gap-1.5 shrink-0 pl-space-xs">
+<!-- Voice Button with Acoustic Pulse -->
+<button class="relative group backdrop-blur-md bg-gradient-to-br from-amber-400 to-primary-container border border-amber-200 shadow-[0_4px_16px_rgba(245,176,20,0.4)] w-11 h-11 rounded-full flex items-center justify-center text-on-primary-container hover:scale-105 active:scale-95 transition-all" id="voice-mic-trigger" title="Speak your itinerary vision">
+<span class="material-symbols-outlined text-[20px] z-10 text-on-primary-fixed">mic</span>
+<span class="absolute inset-0 rounded-full bg-amber-400/40 animate-ping opacity-75 group-hover:hidden"></span>
+</button>
+<!-- Vision Button -->
+<button class="backdrop-blur-md bg-white/80 border border-sky-200 shadow-[0_4px_14px_rgba(59,130,246,0.15)] w-11 h-11 rounded-full flex items-center justify-center text-calcutta-blue hover:bg-sky-50 transition-all transform active:scale-95" id="vision-upload-trigger" title="Capture or upload sketch / landmark image">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+</div>
+</div>
+<!-- Quick Action CTA with Bubbly Glass Styling -->
+<button class="w-full md:w-auto shrink-0 px-space-lg py-3.5 backdrop-blur-md bg-secondary text-white font-label-lg text-label-lg font-bold rounded-full shadow-[0_8px_24px_rgba(172,51,32,0.35)] hover:bg-secondary-container hover:shadow-xl hover:scale-[1.03] active:scale-[0.97] transition-all flex items-center justify-center gap-space-xs border border-red-300/40" id="synthesize-btn">
+<span>Orchestrate Route</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Live Waveform & Listening State Transcription Preview Pill -->
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center justify-between gap-space-sm border-t border-outline-variant/20">
+<div class="flex items-center gap-space-sm">
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-calcutta-yellow/20 border border-calcutta-yellow/50 backdrop-blur-md text-primary font-mono text-[11px] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-calcutta-yellow animate-ping"></span>
+<span class="font-bold">Audio Multimodal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic truncate max-w-xl">
+              Transcript: “Starting from Park Street at 9:00 AM, looking for colonial heritage and authentic mishti...”
+            </p>
+</div>
+<!-- Synthetic Mini Waveform Indicator with Theme Colors -->
+<div class="flex items-center gap-1 px-3 py-1 bg-white/80 border border-outline-variant/30 rounded-full shadow-sm">
+<span class="w-1 h-3 bg-secondary rounded-full animate-bounce"></span>
+<span class="w-1 h-5 bg-calcutta-yellow rounded-full animate-bounce [animation-delay:0.15s]"></span>
+<span class="w-1 h-2 bg-calcutta-blue rounded-full animate-bounce [animation-delay:0.3s]"></span>
+<span class="w-1 h-6 bg-primary-container rounded-full animate-bounce [animation-delay:0.45s]"></span>
+<span class="w-1 h-4 bg-tertiary rounded-full animate-bounce [animation-delay:0.2s]"></span>
+<span class="font-mono text-[10px] text-outline pl-1.5 font-bold">44.1 kHz</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Structured Journey Input Deck (Floating Parametric Console) -->
+<section class="max-w-[1440px] mx-auto w-full px-margin-mobile md:px-margin-tablet lg:px-margin -mt-3 relative z-20">
+<div class="backdrop-blur-xl bg-white/80 border border-white/90 shadow-[0_16px_40px_-10px_rgba(125,87,0,0.12)] rounded-3xl p-space-md">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center">
+<!-- Parameter: Starting Point -->
+<div class="md:col-span-3 flex flex-col space-y-1">
+<label class="font-mono text-label-sm uppercase tracking-wider text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">trip_origin</span>
+            Departure Haven
+          </label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low hover:bg-surface-container-high/60 transition-colors font-label-md text-label-md text-on-surface py-2.5 px-space-md pr-8 rounded-full border border-outline-variant/40 focus:outline-none cursor-pointer">
+<option value="park-street">Park Street (Flurys Corner)</option>
+<option value="howrah">Howrah Station (Heritage Platform)</option>
+<option value="college-street">College Street (Book District)</option>
+<option value="victoria">Victoria Memorial North Gate</option>
+<option value="kumartuli">Kumartuli Ghat (Riverfront)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Parameter: Time of Departure -->
+<div class="md:col-span-3 flex flex-col space-y-1">
+<label class="font-mono text-label-sm uppercase tracking-wider text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">schedule</span>
+            Embarkation Hour
+          </label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low hover:bg-surface-container-high/60 transition-colors font-label-md text-label-md text-on-surface py-2.5 px-space-md pr-8 rounded-full border border-outline-variant/40 focus:outline-none cursor-pointer">
+<option value="0930">09:30 AM · Morning Golden Hour</option>
+<option value="0630">06:30 AM · Dawn River Whispers</option>
+<option value="1400">02:00 PM · Post-Meridian Siesta &amp; Tea</option>
+<option value="1730">05:30 PM · Twilight Lanterns &amp; Ghats</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">schedule</span>
+</div>
+</div>
+<!-- Parameter: Cultural Affinity Pills -->
+<div class="md:col-span-6 flex flex-col space-y-1">
+<label class="font-mono text-label-sm uppercase tracking-wider text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-calcutta-yellow">interests</span>
+            Curated Affinities
+          </label>
+<div class="flex flex-wrap gap-1.5 items-center">
+<button class="interest-pill active backdrop-blur-md bg-secondary text-white border border-secondary/50 shadow-sm px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-normal transition-all hover:scale-105">
+              Colonial Architecture
+            </button>
+<button class="interest-pill active backdrop-blur-md bg-primary-container text-on-primary-container border border-amber-400 shadow-sm px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-normal font-semibold transition-all hover:scale-105">
+              Classic Yellow Taxi
+            </button>
+<button class="interest-pill active backdrop-blur-md bg-sky-600 text-white border border-sky-400 shadow-sm px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-normal transition-all hover:scale-105">
+              Hooghly River Sunrise
+            </button>
+<button class="interest-pill backdrop-blur-md bg-white/60 text-on-surface-variant hover:bg-white border border-outline-variant/40 px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-normal transition-all hover:scale-105">
+              Bohemian Cafes &amp; Adda
+            </button>
+<button class="interest-pill backdrop-blur-md bg-white/60 text-on-surface-variant hover:bg-white border border-outline-variant/40 px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-normal transition-all hover:scale-105">
+              Literary Bookstalls
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Curated Expedition & Vector Cartography Engine -->
+<section class="max-w-[1440px] mx-auto w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-md gap-space-xs">
+<div>
+<div class="flex items-center gap-space-xs text-secondary font-mono text-label-sm uppercase tracking-widest font-semibold">
+<span>Route Dossier No. 04</span>
+<span>·</span>
+<span>Verified By Royal Asiatic Society Archives</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">The North Calcutta Boi-Para &amp; River Ghat Passage</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="backdrop-blur-md bg-white/70 border border-amber-200/80 shadow-[0_4px_16px_rgba(245,176,20,0.12)] rounded-full hover:bg-white hover:scale-[1.03] active:scale-[0.97] transition-all px-space-md py-2 text-on-surface font-label-lg text-label-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Export Folio</span>
+</button>
+<button class="backdrop-blur-md bg-primary-container text-on-primary-container border border-amber-300 shadow-[0_4px_16px_rgba(245,176,20,0.25)] rounded-full hover:bg-amber-400 hover:scale-[1.03] active:scale-[0.97] transition-all px-space-md py-2 font-label-lg text-label-lg font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Save Route</span>
+</button>
+</div>
+</div>
+<!-- Dual Layout: Timeline Itinerary vs. Bespoke Vector Map -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Detailed Step-by-Step Route Dossier with Photo Integrations -->
+<div class="lg:col-span-5 space-y-space-md">
+<!-- Summary Digest Card with Calcutta Yellow Accents -->
+<div class="bg-surface-container-low border border-amber-200/50 rounded-3xl p-space-md shadow-sm">
+<div class="grid grid-cols-3 gap-space-sm text-center">
+<div class="flex flex-col items-center">
+<span class="font-mono text-label-sm uppercase tracking-wider text-outline">Total Span</span>
+<span class="font-headline-sm text-headline-sm text-primary">4.2 Hrs</span>
+<span class="font-label-md text-label-md text-on-surface-variant">7.8 Kilometers</span>
+</div>
+<div class="flex flex-col items-center border-x border-outline-variant/30">
+<span class="font-mono text-label-sm uppercase tracking-wider text-outline">Pace Index</span>
+<span class="font-headline-sm text-headline-sm text-secondary">Leisurely</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Tram &amp; Pedestrian</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-mono text-label-sm uppercase tracking-wider text-outline">Est. Budget</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-mono font-bold text-amber-900">₹580</span>
+<span class="font-label-md text-label-md text-on-surface-variant">~$7.00 USD</span>
+</div>
+</div>
+</div>
+<!-- The Chronological Timeline -->
+<div class="space-y-space-md relative before:absolute before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-amber-400 before:via-sky-400 before:to-secondary">
+<!-- Stop 1 -->
+<div class="relative pl-11 group">
+<div class="absolute left-2 top-1.5 -translate-x-1/2 w-5 h-5 rounded-full bg-calcutta-yellow flex items-center justify-center text-on-primary-container ring-4 ring-surface shadow-sm">
+<span class="material-symbols-outlined text-[13px] font-bold">directions_transit</span>
+</div>
+<div class="bg-white rounded-3xl p-space-md shadow-sm hover:shadow-md transition-shadow border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[11px] font-bold text-primary">09:30 AM · DEPARTURE</span>
+<span class="font-mono text-label-sm bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full font-semibold">Leg 1</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Park Street (Flurys Corner)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Board Heritage Tram No. 24 heading northward. Wooden slotted windows, oscillating ceiling fans, and vintage bell pull systems.
+              </p>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1 text-primary font-semibold">
+<span class="material-symbols-outlined text-[16px] text-calcutta-yellow">tram</span> 
+                  Vintage Tram · ₹20
+                </span>
+<span class="text-outline font-mono text-xs">45 min scenic rumble</span>
+</div>
+</div>
+</div>
+<!-- Stop 2 -->
+<div class="relative pl-11 group">
+<div class="absolute left-2 top-1.5 -translate-x-1/2 w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-white ring-4 ring-surface shadow-sm">
+<span class="material-symbols-outlined text-[13px]">menu_book</span>
+</div>
+<div class="bg-white rounded-3xl p-space-md shadow-sm hover:shadow-md transition-shadow border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[11px] font-bold text-secondary">10:15 AM · HISTORIC EPICENTER</span>
+<span class="font-mono text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2.5 py-0.5 rounded-full font-semibold">Leg 2</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">College Street ‘Boi Para’</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                The world’s largest secondhand book market. Browse first editions at Dasgupta &amp; Co. (estd. 1886) followed by an infusion coffee at Indian Coffee House.
+              </p>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px] text-secondary">directions_walk</span> 
+                  Walking Promenade · 1.2 km
+                </span>
+<span class="text-outline font-mono text-xs">75 min exploration</span>
+</div>
+</div>
+</div>
+<!-- Stop 3: Ambassador Taxi & Marble Architecture (Featuring Yellow Taxi & Victoria Images) -->
+<div class="relative pl-11 group">
+<div class="absolute left-2 top-1.5 -translate-x-1/2 w-5 h-5 rounded-full bg-calcutta-yellow flex items-center justify-center text-on-primary-fixed ring-4 ring-surface shadow-sm">
+<span class="material-symbols-outlined text-[13px] font-bold">local_taxi</span>
+</div>
+<div class="bg-white rounded-3xl p-space-md shadow-sm hover:shadow-md transition-shadow border-2 border-amber-300/60 overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[11px] font-bold text-amber-800">11:45 AM · AMBASSADOR TAXI &amp; SALONS</span>
+<span class="font-mono text-label-sm bg-calcutta-yellow/30 text-amber-900 px-2.5 py-0.5 rounded-full font-semibold">Leg 3</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Classic Yellow Taxi Ride to Marble Enclaves</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+  Hail a vintage Ambassador taxi along Central Avenue. Trace the architectural grandeur mirroring the neoclassical splendour of Victoria Memorial.
+</p>
+<!-- Photographic Micro-Vignettes for Stop 3 -->
+<div class="grid grid-cols-2 gap-2 mt-3 mb-2">
+<div class="relative rounded-2xl overflow-hidden h-28 border border-amber-200 shadow-sm">
+<img alt="Kolkata Yellow Ambassador Taxi" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWyzAd1rdBsMMeVHk4afNuQwVygSZXNy7kF2If-B8g6l5mPzKYyo_I-yXxq8bqw85k2b_ZUnD0WC5R--0qZhnnpwcrWbDrvWImbinF_NVH75bTpfCoFa-uYKnbgH3OmiI0_R6enryXTAH7Bpj9QPbifhgTL1ONagKl6VEXk8vMETGopvhPZu1VcE-FJMkDmyR52KCij0T5ZkpWzdACNsPgsegyg1kh6NboAU-nQD2_8UywXu2HPPQDvA">
+<div class="absolute bottom-1 left-2 font-mono text-[9px] text-white bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm">
+      Iconic Ambassador
+    </div>
+</div>
+<div class="relative rounded-2xl overflow-hidden h-28 border border-emerald-200 shadow-sm">
+<img alt="Victoria Memorial Makrana Marble" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGydEOqUkb0gksQ3jRc98lhgrBKQ0yvEJegeZWiMEf0X9Zx9Qro24dwx85YhLWkrLyOHLhmNWcukMv3v2msD_Smfv9j95JHnzZMGvvS4XueVNI2URMmQiJeGxb7I8rA6CXAVISnJrt0g-cxCpVEUw3UoJtFA2fc_wGjrVHNFWJSH_Aow3S_tT5bKwQq4Cl5GURRaMzloifv27zCw2VOAGhXz85OQeH1fl7Q36BVH6cjuB0dFrbV6Dmjw">
+<div class="absolute bottom-1 left-2 font-mono text-[9px] text-white bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm">
+      Victoria Memorial Link
+    </div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1 font-semibold text-amber-800">
+<span class="material-symbols-outlined text-[16px] text-amber-600">local_taxi</span> 
+  Yellow Ambassador Taxi · ₹80
+</span>
+<span class="text-outline font-mono text-xs">Pass: ₹100 / person</span>
+</div>
+</div>
+</div>
+<!-- Stop 4: Hooghly River & Howrah Bridge Terminus -->
+<div class="relative pl-11 group">
+<div class="absolute left-2 top-1.5 -translate-x-1/2 w-5 h-5 rounded-full bg-calcutta-blue flex items-center justify-center text-white ring-4 ring-surface shadow-sm">
+<span class="material-symbols-outlined text-[13px]">water</span>
+</div>
+<div class="bg-white rounded-3xl p-space-md shadow-sm hover:shadow-md transition-shadow border border-sky-200 overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[11px] font-bold text-calcutta-blue">01:15 PM · RIVER TERMINUS</span>
+<span class="font-mono text-label-sm bg-sky-100 text-sky-900 px-2.5 py-0.5 rounded-full font-semibold">Leg 4</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Kumartuli Clay Studios &amp; River Ghat</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+  Witness 300-year-old traditional sculptors shaping straw and alluvial Ganga silt along tranquil river breezes with views towards Howrah Bridge.
+</p>
+<!-- Photographic Terminus Banner -->
+<div class="relative rounded-2xl overflow-hidden h-32 my-3 border border-sky-200 shadow-sm">
+<img alt="Hooghly River &amp; Howrah Bridge sunrise viewpoint" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqiZ_RgUl4-G2O3FbWwk0u3jqWDhlYIvOJuAgHIAGfsMn-87YP-O7OmR4A2XNHE4MhxdwKdTJH9x4mRhxAastmrLYI19uxQfct7ASSLsSqsRNOCdQymil2BK5aiOYnkNAb87QySzajQKs82b74eqVvWtvkMInUngDh1Zh6T_QsO0ieEQNcEhvhQhLuNvt8YQz2Wn1IKtod0g-UmYYAFddPXzeI9-2BhoBoxadxYeMJqPBlvtCfnlJXMw">
+<div class="absolute inset-0 bg-gradient-to-t from-sky-950/70 via-transparent to-transparent"></div>
+<div class="absolute bottom-2 left-3 text-white">
+<div class="font-headline-sm text-xs font-semibold">Hooghly Riverfront View</div>
+<div class="font-mono text-[9px] text-amber-200">Howrah Bridge cantilevers &amp; ferry boats</div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1 text-calcutta-blue font-medium">
+<span class="material-symbols-outlined text-[16px] text-sky-600">sailing</span> 
+  Hooghly Wooden Ferry Boat
+</span>
+<span class="text-outline font-mono text-xs">Terminal Viewpoint</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Budget & Expense Transparency Ledger -->
+<div class="bg-surface-container rounded-3xl p-space-md border border-outline-variant/40">
+<div class="flex items-center justify-between mb-space-sm">
+<h4 class="font-headline-sm text-base font-semibold text-on-surface">Curated Budget Breakdown</h4>
+<span class="font-mono text-label-sm text-primary uppercase font-bold tracking-wider">Per Traveler</span>
+</div>
+<div class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span>Vintage Tram Transit (Park St to College St)</span>
+<span class="font-mono text-on-surface font-medium">₹20</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span>Iconic Yellow Ambassador Fare (MG Road to Kumartuli)</span>
+<span class="font-mono text-amber-900 font-semibold bg-amber-100/80 px-2 py-0.5 rounded-full">₹180</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span>Heritage Site &amp; Archival Gallery Admissions</span>
+<span class="font-mono text-on-surface font-medium">₹100</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span>Coffee House Infusion &amp; Kabiraji Cutlet Refreshment</span>
+<span class="font-mono text-on-surface font-medium">₹280</span>
+</div>
+<div class="flex justify-between items-center pt-2 font-headline-sm text-base text-on-surface font-bold">
+<span>Total Estimated Expense</span>
+<span class="text-secondary font-mono text-xl font-bold">₹580 (~$7.00)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Vector Map of Kolkata -->
+<div class="lg:col-span-7 sticky top-24">
+<div class="relative bg-surface-container-low rounded-3xl overflow-hidden shadow-xl p-2 sm:p-4 border border-outline-variant/40">
+<!-- Stylized Custom Vector Cartography Canvas -->
+<div class="relative w-full h-[640px] bg-[#FAF6F0] rounded-2xl overflow-hidden flex items-center justify-center">
+<!-- Custom Cartographic River & Route Map SVG -->
+<svg class="w-full h-full object-cover" fill="none" viewBox="0 0 800 700" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!-- River Dawn Gradient -->
+<linearGradient id="riverGradient" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#CDE0E2"></stop>
+<stop offset="50%" stop-color="#BAD3D4"></stop>
+<stop offset="100%" stop-color="#A5C6C8"></stop>
+</linearGradient>
+<!-- Route Glow Filter -->
+<filter height="140%" id="glow" width="140%" x="-20%" y="-20%">
+<feGaussianBlur result="blur" stdDeviation="3"></feGaussianBlur>
+<feComposite in="SourceGraphic" in2="blur" operator="over"></feComposite>
+</filter>
+</defs>
+<!-- Base Antique Map Grid Pattern -->
+<g stroke="#EAE4DC" stroke-dasharray="4 8" stroke-width="0.5">
+<line x1="100" x2="100" y1="0" y2="700"></line>
+<line x1="200" x2="200" y1="0" y2="700"></line>
+<line x1="300" x2="300" y1="0" y2="700"></line>
+<line x1="400" x2="400" y1="0" y2="700"></line>
+<line x1="500" x2="500" y1="0" y2="700"></line>
+<line x1="600" x2="600" y1="0" y2="700"></line>
+<line x1="700" x2="700" y1="0" y2="700"></line>
+<line x1="0" x2="800" y1="100" y2="100"></line>
+<line x1="0" x2="800" y1="200" y2="200"></line>
+<line x1="0" x2="800" y1="300" y2="300"></line>
+<line x1="0" x2="800" y1="400" y2="400"></line>
+<line x1="0" x2="800" y1="500" y2="500"></line>
+<line x1="0" x2="800" y1="600" y2="600"></line>
+</g>
+<!-- Hooghly (Ganges) River Natural Flow Geometry -->
+<path d="M 280 0 C 260 120, 220 220, 190 310 C 150 420, 170 550, 140 700 L 40 700 C 70 550, 50 420, 90 310 C 120 220, 160 120, 180 0 Z" fill="url(#riverGradient)"></path>
+<!-- River Riparian Labeling -->
+<text fill="#608486" font-family="'Space Mono'" font-size="11" letter-spacing="4" transform="rotate(-72 140 240)" x="140" y="240">
+                HOOGHLY RIVER (BHAGIRATHI-GANGA)
+              </text>
+<!-- Historic Howrah Bridge (Rabindra Setu) Cantilever Schematic -->
+<g id="howrah-bridge">
+<line stroke="#ac3320" stroke-linecap="round" stroke-width="4.5" x1="105" x2="250" y1="320" y2="300"></line>
+<path d="M 120 318 L 175 285 L 235 302" fill="none" stroke="#ac3320" stroke-width="2.5"></path>
+<path d="M 140 315 L 175 301 L 210 305" fill="none" stroke="#ac3320" stroke-width="1.8"></path>
+<rect fill="#F5B014" height="15" rx="3" width="95" x="105" y="275"></rect>
+<text fill="#271900" font-family="'DM Sans'" font-size="9" font-weight="700" x="110" y="286">HOWRAH BRIDGE</text>
+</g>
+<!-- Vidyasagar Setu (Second Hooghly Bridge) Cable-Stayed Representation -->
+<g id="vidyasagar-setu">
+<line stroke="#2b6cb0" stroke-dasharray="2 4" stroke-linecap="round" stroke-width="3" x1="90" x2="210" y1="560" y2="520"></line>
+<text fill="#2b6cb0" font-family="'DM Sans'" font-size="9" font-weight="600" x="60" y="585">VIDYASAGAR SETU</text>
+</g>
+<!-- Major Arterial Road Networks (Strand Rd, Chittaranjan Ave, Park St, MG Rd) -->
+<g stroke="#E2D9CF" stroke-width="2">
+<!-- Strand Road along river -->
+<path d="M 285 20 C 270 120, 235 220, 205 315 C 190 400, 185 520, 175 680"></path>
+<!-- Central Avenue / CR Avenue -->
+<path d="M 460 30 L 460 620"></path>
+<!-- MG Road Horizontal Axis -->
+<path d="M 210 305 L 680 305"></path>
+<!-- Park Street Axis -->
+<path d="M 320 540 L 720 540"></path>
+<!-- Bidhan Sarani north trajectory -->
+<path d="M 520 20 L 460 305"></path>
+</g>
+<!-- Historic Tram Track Overlays -->
+<g opacity="0.6" stroke="#ac3320" stroke-dasharray="6 3" stroke-width="1.5">
+<path d="M 460 540 C 460 480, 460 380, 460 305 C 460 220, 480 150, 480 80"></path>
+<path d="M 380 540 L 460 540"></path>
+</g>
+<!-- Active Animated Route Line (Calcutta Yellow & Terracotta) -->
+<path class="animate-[dash_20s_linear_infinite]" d="M 420 540 C 440 500, 460 420, 470 330 C 475 280, 440 220, 390 190 C 350 165, 310 130, 270 100" fill="none" filter="url(#glow)" stroke="#F5B014" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="4.5"></path>
+<path d="M 420 540 C 440 500, 460 420, 470 330 C 475 280, 440 220, 390 190 C 350 165, 310 130, 270 100" fill="none" stroke="#ac3320" stroke-linecap="round" stroke-width="1.5"></path>
+<!-- Point 1: Park Street Terminal -->
+<g id="pt-park-street" transform="translate(420, 540)">
+<circle class="animate-ping" fill="#F5B014" fill-opacity="0.3" r="14"></circle>
+<circle fill="#F5B014" r="7" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#1C1B1A" font-family="'Playfair Display'" font-size="12" font-weight="700" x="14" y="4">1. Park Street</text>
+<text fill="#837561" font-family="'Space Mono'" font-size="9" x="14" y="16">09:30 AM · START</text>
+</g>
+<!-- Point 2: College Street Boi Para -->
+<g id="pt-college-st" transform="translate(470, 330)">
+<circle class="animate-ping" fill="#ac3320" fill-opacity="0.2" r="14"></circle>
+<circle fill="#ac3320" r="7" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#1C1B1A" font-family="'Playfair Display'" font-size="12" font-weight="700" x="14" y="-2">2. College Street Boi-Para</text>
+<text fill="#514533" font-family="'DM Sans'" font-size="9" x="14" y="10">Indian Coffee House</text>
+</g>
+<!-- Point 3: Jorasanko & Marble Palace -->
+<g id="pt-jorasanko" transform="translate(390, 190)">
+<circle fill="#F5B014" r="7" stroke="#FFFFFF" stroke-width="2"></circle>
+<text fill="#1C1B1A" font-family="'Playfair Display'" font-size="12" font-weight="700" x="14" y="0">3. Marble Palace</text>
+<text fill="#514533" font-family="'DM Sans'" font-size="9" x="14" y="12">Ambassador Ride &amp; Tagore Thakurbari</text>
+</g>
+<!-- Point 4: Kumartuli Ghat Terminus -->
+<g id="pt-kumartuli" transform="translate(270, 100)">
+<circle class="animate-ping" fill="#2b6cb0" fill-opacity="0.25" r="16"></circle>
+<circle fill="#2b6cb0" r="8" stroke="#FFFFFF" stroke-width="2.5"></circle>
+<text fill="#1C1B1A" font-family="'Playfair Display'" font-size="12" font-weight="700" x="-165" y="-8">4. Kumartuli River Ghat</text>
+<text fill="#2b6cb0" font-family="'Space Mono'" font-size="9" font-weight="bold" x="-165" y="5">01:15 PM · HOWRAH VIEW</text>
+</g>
+<!-- Secondary Historical Landmarks (Victoria Memorial prominently marked) -->
+<g id="landmark-victoria" transform="translate(340, 600)">
+<rect fill="#256A51" height="9" rx="1.5" transform="rotate(45)" width="9" x="-4.5" y="-4.5"></rect>
+<text fill="#1C1B1A" font-family="'Playfair Display'" font-size="10" font-weight="bold" x="12" y="3">Victoria Memorial</text>
+<text fill="#256A51" font-family="'Space Mono'" font-size="8" x="12" y="13">Queens Way Maidan</text>
+</g>
+<g id="landmark-raj-bhavan" transform="translate(380, 470)">
+<rect fill="#837561" height="6" transform="rotate(45)" width="6" x="-3" y="-3"></rect>
+<text fill="#837561" font-family="'DM Sans'" font-size="8" x="10" y="3">Raj Bhavan</text>
+</g>
+<g id="landmark-eden" transform="translate(290, 480)">
+<rect fill="#837561" height="6" transform="rotate(45)" width="6" x="-3" y="-3"></rect>
+<text fill="#837561" font-family="'DM Sans'" font-size="8" x="-75" y="3">Eden Gardens</text>
+</g>
+<!-- Cartographic Compass Rose Stamp -->
+<g id="compass" transform="translate(720, 80)">
+<circle fill="none" r="26" stroke="#DDD9D6" stroke-width="1"></circle>
+<circle fill="none" r="22" stroke="#D5C4AC" stroke-dasharray="2 3" stroke-width="0.5"></circle>
+<path d="M 0 -22 L 5 0 L 0 22 L -5 0 Z" fill="#ac3320"></path>
+<path d="M 0 -22 L 5 0 L 0 0 Z" fill="#F5B014"></path>
+<path d="M -22 0 L 0 5 L 22 0 L 0 -5 Z" fill="#837561"></path>
+<text fill="#ac3320" font-family="'Space Mono'" font-size="9" font-weight="bold" x="-3" y="-26">N</text>
+<text fill="#837561" font-family="'Space Mono'" font-size="8" x="-2" y="34">S</text>
+</g>
+</svg>
+<!-- Floating Translucent Status Overlays on Top of Vector Canvas -->
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<div class="backdrop-blur-md bg-white/80 border border-sky-200/80 shadow-[0_8px_24px_rgba(43,108,176,0.12)] rounded-full px-4 py-1.5 flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-calcutta-blue animate-pulse"></span>
+<span class="font-mono text-label-sm text-on-surface font-semibold uppercase tracking-wider">Hooghly Dawn Breezes: 14 Knots E</span>
+</div>
+<div class="backdrop-blur-md bg-white/80 border border-amber-300/80 shadow-[0_8px_24px_rgba(245,176,20,0.18)] rounded-full px-4 py-1.5 flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-amber-600">local_taxi</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Ambassadors on Strand Rd: High Availability</span>
+</div>
+</div>
+<!-- Bottom Floating Vector Zoom Controls -->
+<div class="absolute bottom-4 right-4 flex items-center gap-2">
+<button class="backdrop-blur-md bg-white/80 border border-white/90 shadow-md w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-white hover:scale-105 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<button class="backdrop-blur-md bg-white/80 border border-white/90 shadow-md w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-white hover:scale-105 transition-all">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<button class="backdrop-blur-md bg-white/80 border border-white/90 shadow-md px-3.5 h-9 rounded-full flex items-center gap-1 text-on-surface hover:bg-white hover:scale-105 transition-all font-mono text-[11px] font-bold">
+<span class="material-symbols-outlined text-[16px] text-calcutta-yellow">my_location</span>
+<span>Recenter</span>
+</button>
+</div>
+</div>
+<!-- Bottom Micro Route Transit Meta Strip -->
+<div class="pt-3 px-2 flex flex-wrap items-center justify-between gap-space-xs text-on-surface-variant font-mono text-label-sm">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1"><span class="w-3 h-1 bg-calcutta-yellow rounded-full"></span> Active Trajectory</span>
+<span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-secondary border-t border-dashed"></span> Heritage Tram Tracks</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-calcutta-blue"></span> River Ghat Crossing</span>
+</div>
+<span class="text-outline">Live GPS feeds synced via WBTC Urban Transit Gateway</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Epicurean Stops & Adda Highlights Along Your Route -->
+<section class="w-full bg-surface-container-low py-space-xl border-t border-outline-variant/30">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
+<div>
+<span class="font-mono text-label-sm text-secondary font-bold uppercase tracking-widest">// Gastronomic Adda &amp; Heritage Eateries</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Epicurean Stops Along Your Journey</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mt-1">
+            Carefully interspersed between tram stops and taxi corridors: century-old tea salons, sherbet apothecaries, and literary cabins that nurtured Nobel laureates.
+          </p>
+</div>
+<div class="mt-4 md:mt-0">
+<span class="font-mono text-label-sm text-primary-container bg-on-primary-container px-3 py-1 rounded-full uppercase tracking-wider font-bold">Filtered for: Route 04 Vicinity</span>
+</div>
+</div>
+<!-- 3 Artisanal Gastronomic Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1: Indian Coffee House -->
+<div class="bg-surface-container-lowest rounded-3xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group border border-outline-variant/30">
+<div>
+<!-- Monospace category stamp -->
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono text-label-sm text-secondary uppercase font-bold tracking-wider">// COLLEGE STREET · ESTD 1876</span>
+<span class="font-mono text-label-md text-primary font-bold">₹150 for two</span>
+</div>
+<!-- Eatery Image Placeholder with Detailed Culturally Cohesive Prompt -->
+<div class="relative w-full h-48 rounded-2xl overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Interior of the historic Indian Coffee House in College Street Kolkata, high ceilings with vintage oscillating fans, antique teak wood tables occupied by Bengali intellectuals and students in heated adda discussions, waiters in traditional white turbans with red plumes carrying cups of black infusion coffee and mutton cutlets, warm moody natural light coming through high louvered green shutters, muted terracotta and cream aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLuBvhHI4xHDabfVgfy4gGV6An6HLEUcFEyJN8JstT0dyBAhprpJWXB7S0FTKQD18c2sqDRxcvAS220b1e2fDJV4901o8Hgz6hHBI8xuc7bhYTn1v7Wbpq0Cr39jof-zGGjkFDEZN_THzQoDmHhMBRcAosPhLxJNfy5hMqwCyFss1NiG7kT5SLP3ozqhwv4NOS2Lwx9Sv14TvW3_vpoCyCrwJMCFQ6Z6v3DGN_7Hlz">
+<div class="absolute bottom-2 left-2 backdrop-blur-md bg-white/80 px-2.5 py-0.5 rounded-full font-mono text-[10px] text-on-surface font-semibold">
+                120m from Tram Stop
+              </div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Indian Coffee House</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              The hallowed cathedral of Bengali adda. Satyajit Ray and Amartya Sen debated philosophy here over hot infusion brew and crisp potato cutlets.
+            </p>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/30 space-y-1">
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span class="text-outline">Signature Pairing</span>
+<span class="text-on-surface font-medium">Hot Infusion &amp; Mutton Cutlet</span>
+</div>
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span class="text-outline">Service Hours</span>
+<span class="font-mono text-xs">09:00 AM – 09:00 PM</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs">
+<button class="w-full backdrop-blur-md bg-primary-container/20 hover:bg-primary-container border border-primary-container text-on-primary-container rounded-full hover:scale-[1.02] active:scale-[0.98] transition-all py-2.5 font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+<span>Reserve &amp; Save Dish</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Paramount Sherbets -->
+<div class="bg-surface-container-lowest rounded-3xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group border border-outline-variant/30">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono text-label-sm text-calcutta-blue uppercase font-bold tracking-wider">// BANKIM CHATTERJEE ST · ESTD 1918</span>
+<span class="font-mono text-label-md text-calcutta-blue font-bold">₹180 for two</span>
+</div>
+<!-- Eatery Image Placeholder -->
+<div class="relative w-full h-48 rounded-2xl overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisanal glass goblets of Daab Sherbet with shaved tender coconut pulp and golden syrup at Paramount Sherbets in Kolkata, vintage wooden booth with framed black-and-white portraits of Indian independence leaders on pale pistachio-washed walls, soft morning sunbeams illuminating condensation on frosted glassware, editorial gourmet photography style with warm terracotta and sage undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0XsLHvwU-5jh9XKmIkxTEsrhSOQx9CCk2umNg-WulhFwE77Nod4y7z2WoEtWpxNA63W1N49eQA3FRt2qT6MkVPmr1qkxjI8XkIhCAe0FxHrWQHOprlussTn6A_3lQjIN2PWJAqgdIAWfQvOq2YhnzbQoStdwv21ha8su8IHkiTKKWH-jDazmiImZPB7vKoN59bdF1GaiC_pR_GupbaztUxGj3JAW840kJAfG1M5Ya">
+<div class="absolute bottom-2 left-2 backdrop-blur-md bg-white/80 px-2.5 py-0.5 rounded-full font-mono text-[10px] text-on-surface font-semibold">
+                Adjacent to Dasgupta &amp; Co.
+              </div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Paramount Sherbets &amp; Syrups</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              Secret recipes patronized by Subhas Chandra Bose. The iconic green coconut sherbet incorporates shaved malai pulp and proprietary fragrant botanical syrups.
+            </p>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/30 space-y-1">
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span class="text-outline">Signature Pairing</span>
+<span class="text-on-surface font-medium">Dub Sherbet &amp; Malai Passion</span>
+</div>
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span class="text-outline">Service Hours</span>
+<span class="font-mono text-xs">11:00 AM – 09:30 PM</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs">
+<button class="w-full backdrop-blur-md bg-sky-50 hover:bg-sky-600 hover:text-white border border-sky-300 text-calcutta-blue rounded-full hover:scale-[1.02] active:scale-[0.98] transition-all py-2.5 font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">local_bar</span>
+<span>Reserve &amp; Save Dish</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Dilkhusha Cabin -->
+<div class="bg-surface-container-lowest rounded-3xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group border border-outline-variant/30">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono text-label-sm text-secondary uppercase font-bold tracking-wider">// MG ROAD CROSSING · ESTD 1907</span>
+<span class="font-mono text-label-md text-secondary font-bold">₹220 for two</span>
+</div>
+<!-- Eatery Image Placeholder -->
+<div class="relative w-full h-48 rounded-2xl overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Traditional Bengali Kabiraji cutlet served on an antique ceramic plate at Dilkhusha Cabin in Kolkata, intricate golden fried egg lace netting wrapping a succulent spiced cutlet, accompanied by pungent Kasundi mustard dip and thinly sliced red onions, set on an ancient marble-top cafe table with antique wooden privacy curtain partitions in the background, soft diffused lighting, rich editorial food styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8HIpwuRLzHi--J283AMdb0vp5B84g_CsYapSQdcUtEi9b5b596UUFIQfRYM3WMh7K2p-0KWXl1YFm2kbxMFUFqKWQnVUnXP8A6EhPcIOfBIMbKF4JH11SU-wjZAci9TPA_zYrHM-OB61hPZHblN1I4XZfyC6IkzKCpWfNDGxn9u-NrdOvw4EmAlUyZ1pr9lgVwjAD-i_LPcCQHKTKlKroTuT7tPyWknzfzCqz9K65">
+<div class="absolute bottom-2 left-2 backdrop-blur-md bg-white/80 px-2.5 py-0.5 rounded-full font-mono text-[10px] text-on-surface font-semibold">
+                Near MG Road Tram Junc.
+              </div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Dilkhusha Cabin</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              Famed for its aristocratic ‘privacy booths’ and the unmatched Kabiraji cutlet, crowned with delicate, gossamer egg-nest lace fried to crisp perfection.
+            </p>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/30 space-y-1">
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span class="text-outline">Signature Pairing</span>
+<span class="text-on-surface font-medium">Chicken Kabiraji &amp; Kasundi</span>
+</div>
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span class="text-outline">Service Hours</span>
+<span class="font-mono text-xs">12:00 PM – 08:30 PM</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs">
+<button class="w-full backdrop-blur-md bg-secondary/10 hover:bg-secondary hover:text-white border border-secondary/40 text-secondary rounded-full hover:scale-[1.02] active:scale-[0.98] transition-all py-2.5 font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">dinner_dining</span>
+<span>Reserve &amp; Save Dish</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Curated Field Journal & Community Memory Archive -->
+<section class="max-w-[1440px] mx-auto w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-xl">
+<div class="bg-gradient-to-br from-secondary via-[#8b1a0b] to-[#5a1005] text-white rounded-3xl p-space-lg md:p-space-xl relative overflow-hidden shadow-2xl">
+<!-- Ambient glow accents -->
+<div class="absolute -right-16 -bottom-16 w-96 h-96 rounded-full bg-calcutta-yellow/20 blur-3xl pointer-events-none"></div>
+<div class="absolute top-0 right-0 w-80 h-80 opacity-15 pointer-events-none">
+<svg fill="currentColor" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="2"></circle>
+<path d="M 20 50 Q 50 15 80 50 Q 50 85 20 50" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+<div class="max-w-2xl relative z-10 space-y-space-sm">
+<span class="font-mono text-[11px] uppercase tracking-widest text-amber-300 font-bold bg-white/10 px-3 py-1 rounded-full border border-white/20">The Kolkata Field Dispatch</span>
+<h2 class="font-headline-lg text-headline-lg leading-tight text-white">
+          “Calcutta is not just a city of bricks and monsoon skies, but an infinite library of whispered stories.”
+        </h2>
+<p class="font-body-md text-body-md text-amber-100/90">
+          Dispatch your own discovered bookstall, undocumented river ghat, or quiet tea bench to our heritage editorial guild for inclusion in next season’s lithographed broadsheet.
+        </p>
+<div class="pt-space-sm flex flex-wrap gap-space-sm items-center">
+<button class="backdrop-blur-md bg-white text-secondary hover:bg-amber-100 shadow-[0_8px_24px_rgba(0,0,0,0.25)] rounded-full hover:scale-105 active:scale-95 transition-all px-space-lg py-3 font-label-lg text-label-lg font-bold border border-white">
+            Submit a Field Memory
+          </button>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-amber-200 hover:text-white transition-colors underline decoration-amber-300/50 underline-offset-4" href="#">
+<span>Browse Field Journal Archive (1924–2024)</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Micro-interaction behaviors for Voice, Camera, and Filter toggles
+  document.addEventListener('DOMContentLoaded', () => {
+    
+    // Voice prompt trigger simulation
+    const voiceTrigger = document.getElementById('voice-mic-trigger');
+    const promptInput = document.getElementById('ai-prompt-input');
+    let isListening = false;
+
+    if (voiceTrigger && promptInput) {
+      voiceTrigger.addEventListener('click', () => {
+        isListening = !isListening;
+        if (isListening) {
+          voiceTrigger.classList.add('scale-110', 'ring-4', 'ring-amber-300');
+          promptInput.setAttribute('placeholder', 'Listening intently... Speak now about your Calcutta vision.');
+          promptInput.value = '';
+        } else {
+          voiceTrigger.classList.remove('scale-110', 'ring-4', 'ring-amber-300');
+          promptInput.value = 'A quiet dawn walk through Kumartuli sculptors, Howrah riverfront, and breakfast with ₹400 budget.';
+        }
+      });
+    }
+
+    // Vision Camera input trigger
+    const visionTrigger = document.getElementById('vision-upload-trigger');
+    if (visionTrigger) {
+      visionTrigger.addEventListener('click', () => {
+        alert('Multimodal Visual Discovery: Drag & drop or upload photos of vintage doors, yellow taxis, or Victoria Memorial to synthesize routes.');
+      });
+    }
+
+    // Interest Affinities Interactive Pill Toggle
+    const pills = document.querySelectorAll('.interest-pill');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const isActive = pill.classList.contains('active');
+        if (isActive) {
+          pill.classList.remove('active', 'bg-secondary', 'bg-primary-container', 'bg-sky-600', 'text-white', 'text-on-primary-container');
+          pill.classList.add('bg-white/60', 'text-on-surface-variant', 'border-outline-variant/40');
+        } else {
+          pill.classList.add('active', 'bg-secondary', 'text-white');
+          pill.classList.remove('bg-white/60', 'text-on-surface-variant');
+        }
+      });
+    });
+
+    // Orchestrate Route Button Interactive Effect
+    const synthBtn = document.getElementById('synthesize-btn');
+    if (synthBtn) {
+      synthBtn.addEventListener('click', () => {
+        synthBtn.innerHTML = `
+          <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          <span>Orchestrating...</span>
+        `;
+        setTimeout(() => {
+          synthBtn.innerHTML = `
+            <span>Route Updated</span>
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+          `;
+          setTimeout(() => {
+            synthBtn.innerHTML = `
+              <span>Orchestrate Route</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            `;
+          }, 2000);
+        }, 800);
+      });
+    }
+
+  });
+</script></main><footer class="w-full bg-surface-container-low border-t border-outline-variant/40 mt-space-xl"><div class="max-w-[1440px] mx-auto px-margin py-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant"><div class="flex items-center gap-space-sm font-mono text-label-md"><span class="inline-block w-2.5 h-2.5 rounded-full bg-calcutta-yellow"></span><span>Calcutta 24°C · Hooghly Mist · IST 10:45 AM</span></div><div class="flex items-center gap-space-lg font-mono text-label-sm uppercase tracking-widest"><span>// Folio No. 1928</span><span>Heritage Archives</span><span>Bengal Gazette Press</span></div><div class="font-mono text-label-sm text-outline">© MMXXIV A Curated Journey. All Discerning Rights Reserved.</div></div></footer><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration>
+
+</body></html>

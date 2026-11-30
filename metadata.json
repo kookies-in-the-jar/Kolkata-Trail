@@ -1,0 +1,8 @@
+{
+  "name": "Kolkata Trail — Calcutta Curated Journey",
+  "description": "An interactive architectural gazette and curated route engine for exploring Kolkata's heritage tramlines, Hooghly river ghats, and historic eateries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
