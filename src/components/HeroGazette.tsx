@@ -20,6 +20,7 @@ interface HeroGazetteProps {
   onOpenVisionModal: () => void;
   isOrchestrating: boolean;
   justUpdated: boolean;
+  orchestrationSource?: 'gemini' | 'gazette-engine' | null;
   promptInputRef: RefObject<HTMLInputElement | null>;
 }
 
@@ -37,6 +38,7 @@ export function HeroGazette({
   onOpenVisionModal,
   isOrchestrating,
   justUpdated,
+  orchestrationSource,
   promptInputRef,
 }: HeroGazetteProps) {
   const [isListening, setIsListening] = useState(false);
@@ -287,7 +289,9 @@ export function HeroGazette({
               ) : justUpdated ? (
                 <>
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Route Updated</span>
+                  <span>
+                    {orchestrationSource === 'gemini' ? 'Gemini Updated' : 'Route Updated'}
+                  </span>
                 </>
               ) : (
                 <>

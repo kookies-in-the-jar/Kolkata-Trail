@@ -70,6 +70,36 @@
   }
 }
 
+/* Accessible form validation: defer error indicators until post-interaction */
+.gazette-field-error {
+  display: none;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #ac3320;
+  background-color: #fff8f6;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) ~ .gazette-field-error {
+  display: flex;
+}
+
+:is(input, select, textarea):is(:user-valid, .user-valid-fallback) {
+  border-color: #256a51;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 @media print {
   header,
   footer,
