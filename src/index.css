@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #fdf8f5;
+  --color-surface-bright: #fdf8f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f3ef;
+  --color-surface-container: #f1ede9;
+  --color-surface-container-high: #ece7e4;
+  --color-surface-container-highest: #e6e2de;
+  --color-surface-dim: #ddd9d6;
+
+  --color-on-surface: #1c1b1a;
+  --color-on-surface-variant: #514533;
+  --color-outline: #837561;
+  --color-outline-variant: #d5c4ac;
+
+  --color-primary: #7d5700;
+  --color-primary-container: #f5b014;
+  --color-on-primary-container: #654600;
+  --color-primary-fixed: #ffdeaa;
+  --color-on-primary-fixed: #271900;
+
+  --color-secondary: #ac3320;
+  --color-secondary-container: #fe6e55;
+  --color-secondary-fixed: #ffdad4;
+  --color-on-secondary-fixed-variant: #8b1a0b;
+
+  --color-tertiary: #256a51;
+  --color-tertiary-fixed: #acf1d1;
+
+  --color-calcutta-yellow: #f5b014;
+  --color-calcutta-blue: #2b6cb0;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Literata", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-serif);
+    background-color: #fdf8f5;
+    color: #1c1b1a;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.animate-route-dash {
+  animation: route-dash 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-route-dash {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
