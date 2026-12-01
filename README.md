@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Kolkata Trail
 
 Kolkata Trail is an interactive city guide for discovering Kolkata through curated itineraries, local food, heritage landmarks, and community field notes. Build a day plan around your interests, starting point, and departure time, then save routes and dishes for later.
@@ -174,5 +174,3 @@ Distributed under the <MIT> License. See `LICENSE` for details.
 ## 🙏 Acknowledgements
 - <Data sources, libraries, inspirations, people who helped>
 
----
->>>>>>> 11e6c4d55517054cd25be558ac571e89dd7b110c
